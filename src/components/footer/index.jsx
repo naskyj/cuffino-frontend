@@ -1,21 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  FiShoppingCart,
-  FiDribbble,
-  FiLinkedin,
-  FiFacebook,
-  FiInstagram,
-  FiTwitter,
-  FiMail,
-  FiYoutube,
-  FiGithub,
-  FiGitlab,
-  FiHelpCircle,
-  FiBookmark,
-  FiSettings,
-} from "react-icons/fi";
+import { FaInstagram, FaFacebookF, FaXTwitter } from "react-icons/fa6";
 import { Playfair_Display } from "next/font/google";
 
 const playFair = Playfair_Display({
@@ -33,24 +19,19 @@ const paymentCart = [
 
 const footerSocial = [
   {
-    icon: FiLinkedin,
-    link: "http://linkedin.com/company/shreethemes",
+    icon: FaInstagram,
+    label: "Cuffino on Instagram",
+    link: "https://www.instagram.com/mycuffino",
   },
   {
-    icon: FiFacebook,
-    link: "https://www.facebook.com/shreethemes",
+    icon: FaFacebookF,
+    label: "Cuffino on Facebook",
+    link: "https://www.facebook.com/share/18fJbGxbnh/",
   },
   {
-    icon: FiInstagram,
-    link: "https://www.instagram.com/shreethemes",
-  },
-  {
-    icon: FiTwitter,
-    link: "https://twitter.com/shreethemes",
-  },
-  {
-    icon: FiMail,
-    link: "mailto:support@shreethemes.in",
+    icon: FaXTwitter,
+    label: "Cuffino on X",
+    link: "https://x.com/mycuffino",
   },
 ];
 
@@ -81,12 +62,12 @@ export default function Footer({utilityClassName}) {
                       <Link
                         href={item.link}
                         target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={item.label}
+                        title={item.label}
                         className="size-7 md:size-8 inline-flex items-center justify-center tracking-wide align-middle text-sm md:text-base border  rounded-md hover:text-orange-500"
                       >
-                        <Icon
-                          className="h-4 w-4 align-middle"
-                          title="Buy Now"
-                        ></Icon>
+                        <Icon className="h-4 w-4 align-middle" aria-hidden></Icon>
                       </Link>
                     </li>
                   );
@@ -104,11 +85,7 @@ export default function Footer({utilityClassName}) {
               <p className="mb-0">
                 © {new Date().getFullYear()} Cuffino. Designed & Developed By{" "}
                 <i className="mdi mdi-heart text-red-600"></i> {" "}
-                <Link
-                  href="https://shreethemes.in/"
-                  target="_blank"
-                  className="text-reset"
-                >
+                <Link href="/" className="text-reset">
                   Cuffino Technologies
                 </Link>
                 .
